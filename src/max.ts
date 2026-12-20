@@ -92,6 +92,7 @@ export class MaxWebSocketClient implements MaxWebSocketClientInterface {
         payload: { interactive: false },
         seq: 0,
       })
+      this.flushQueue()
     }, HEARTBEAT_INTERVAL)
     console.info("WebSocket client initialized")
     this.queue.push(
