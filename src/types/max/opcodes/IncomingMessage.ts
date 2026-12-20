@@ -54,4 +54,5 @@ export interface Attaches {
   phoneNumber?: string
   firstName?: string
   lastName?: string
+  tags?: string[]
 }

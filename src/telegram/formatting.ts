@@ -12,7 +12,7 @@ function attachToString(attach: Attaches): string {
     case "FILE":
       return `📄 ${attach.name ?? ""}`
     case "STICKER":
-      return "🗒️"
+      return attach.tags?.length ? attach.tags.join("") : "🗒️"
     case "LOCATION":
       return "📍"
     case "CONTACT":

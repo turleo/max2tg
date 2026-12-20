@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import config from "../config"
 import type { TelegramForwardOption } from "../types/config"
 import type { Attaches } from "../types/max/opcodes/IncomingMessage"
@@ -134,6 +135,9 @@ async function sendStickerToTelegram(attach: Attaches, to: TelegramForwardOption
   }
   const formData = new FormData()
   formData.append("chat_id", to.chatId.toString())
+  if (attach.tags?.[0]) {
+    formData.append("sticker", attach.tags[0])
+  }
   formData.append(...stickerInfo)
   appendThreadId(formData, to)
   await postTelegramForm("sticker", "sendSticker", formData)
