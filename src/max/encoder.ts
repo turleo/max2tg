@@ -30,14 +30,8 @@ extensionCodec.register({
 
   encode(input) {
     if (typeof input === "bigint") {
-      const firstByte = input > 2n ** 64n ? BigInt.asUintN(64, input >> 64n) : 0
-      const secondByte = BigInt.asUintN(64, input)
-      if (firstByte) {
-        return encode(secondByte, { useBigInt64: true })
-      }
-      return encode(input, {
-        useBigInt64: true,
-      })
+      const first64Bits = BigInt.asUintN(64, input)
+      return encode(first64Bits, { useBigInt64: true })
     }
 
     return null
