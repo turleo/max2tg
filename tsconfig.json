@@ -1,5 +1,5 @@
 {
-  "include": ["src/**/*", "config.toml", "*.js"],
+  "include": ["src/**/*", "scripts/**/*", "config.toml", "*.js"],
   "compilerOptions": {
     // Environment setup & latest features
     "lib": ["ESNext"],
